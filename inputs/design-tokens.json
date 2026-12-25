@@ -1,0 +1,445 @@
+{
+ "topic": "StardustLoom-Particles3D-v1",
+ "theme": "Loom Nocturne",
+ "themeNote": "深色天文台：墨蓝底 + 星尘靛紫强调 + 金 / 玫 / 青三色形态语义色；全部以字面量出现在 reference/src/styles.css 的 :root。",
+ "colors": {
+  "bg": "#05060f",
+  "panel": "#0b0f1f",
+  "panelDeep": "#131a33",
+  "inset": "#070a16",
+  "ink": "#f2f5ff",
+  "ink2": "#b9c4e0",
+  "ink3": "#8b97b8",
+  "accent": "#7c8cff",
+  "accentStrong": "#5a6bff",
+  "accentInk": "#070a1a",
+  "focus": "#9fb0ff",
+  "gold": "#ffd27a",
+  "rose": "#ff7aa8",
+  "cyan": "#38d9f5",
+  "danger": "#ff8f8f",
+  "dangerBg": "#3a1520",
+  "border": "#222b4d",
+  "btnHover": "#1f2b55"
+ },
+ "cssVars": {
+  "--bg": "bg",
+  "--panel": "panel",
+  "--panel-deep": "panelDeep",
+  "--inset": "inset",
+  "--ink": "ink",
+  "--ink-2": "ink2",
+  "--ink-3": "ink3",
+  "--accent": "accent",
+  "--accent-strong": "accentStrong",
+  "--accent-ink": "accentInk",
+  "--focus": "focus",
+  "--gold": "gold",
+  "--rose": "rose",
+  "--cyan": "cyan",
+  "--danger": "danger",
+  "--danger-bg": "dangerBg",
+  "--border": "border",
+  "--btn-hover": "btnHover"
+ },
+ "radii": {
+  "control": "12px",
+  "panel": "14px",
+  "stage": "18px",
+  "pill": "999px"
+ },
+ "typography": {
+  "font": "'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+  "mono": "'Cascadia Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace",
+  "basePx": 15,
+  "h1": "clamp(21px, 2.4vw, 28px)",
+  "hudValuePx": 15,
+  "labelPx": 12,
+  "hintPx": 12
+ },
+ "layout": {
+  "shell": "min(1240px, 100%)",
+  "shellPad": "18px 20px 28px",
+  "hudColumns": {
+   "desktop": 6,
+   "≤1080": 3,
+   "≤700": 2
+  },
+  "stage": {
+   "aspect": "16 / 9",
+   "maxHeight": "70vh",
+   "aspectMobile": "4 / 5",
+   "maxHeightMobile": "76vh"
+  },
+  "controlsColumns": {
+   "desktop": "1.32fr 1.42fr 0.72fr",
+   "≤1080": "1fr 1fr（seed 组跨列）",
+   "≤700": "1fr"
+  },
+  "breakpoints": {
+   "wide": 1080,
+   "compact": 700
+  },
+  "targetMinPx": 44
+ },
+ "motion": {
+  "buttonTransition": "background-color .16s ease, border-color .16s ease, color .16s ease, transform .1s ease, opacity .16s ease",
+  "skipLinkTransition": "top .18s ease",
+  "reducedMotion": "transition-duration: 0s !important; animation-duration: 0s !important; 且 JS 停 rAF / 停巡演 / 直接到终态"
+ },
+ "particle": {
+  "note": "粒子色带为着色空间 sRGB 分量 0..1，直接写入顶点色；形态生成时已做范围钳制。",
+  "palettes": {
+   "nebula": [
+    [
+     0,
+     "#22d3ee"
+    ],
+    [
+     0.45,
+     "#6d7cff"
+    ],
+    [
+     1,
+     "#b06bff"
+    ]
+   ],
+   "galaxy": [
+    [
+     0,
+     "#ffe7b0"
+    ],
+    [
+     0.22,
+     "#ffbe63"
+    ],
+    [
+     0.55,
+     "#67c8ff"
+    ],
+    [
+     1,
+     "#9a7dff"
+    ]
+   ],
+   "butterflyFore": [
+    [
+     0,
+     "#ffb347"
+    ],
+    [
+     0.55,
+     "#ff7a59"
+    ],
+    [
+     1,
+     "#ff3d7f"
+    ]
+   ],
+   "butterflyHind": [
+    [
+     0,
+     "#8b5cf6"
+    ],
+    [
+     0.55,
+     "#5b8cff"
+    ],
+    [
+     1,
+     "#2dd4bf"
+    ]
+   ],
+   "ripple": [
+    [
+     0,
+     "#1e3a8a"
+    ],
+    [
+     0.5,
+     "#38bdf8"
+    ],
+    [
+     1,
+     "#e8fbff"
+    ]
+   ]
+  },
+  "shapeAccent": {
+   "nebula": "#8b7bff",
+   "galaxy": "#ffc46b",
+   "butterfly": "#ff7aa8",
+   "ripple": "#38d9f5"
+  },
+  "hotMix": {
+   "nebula": "#fff6ff",
+   "butterflyForeRim": "#ffe0a3",
+   "butterflyHindRim": "#c4b5fd"
+  }
+ },
+ "contrast": [
+  {
+   "pair": "ink on bg",
+   "fg": "#f2f5ff",
+   "bg": "#05060f",
+   "usage": "正文 · 页面底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 18.55,
+   "pass": true
+  },
+  {
+   "pair": "ink on panel",
+   "fg": "#f2f5ff",
+   "bg": "#0b0f1f",
+   "usage": "正文 · 面板",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 17.49,
+   "pass": true
+  },
+  {
+   "pair": "ink on panelDeep",
+   "fg": "#f2f5ff",
+   "bg": "#131a33",
+   "usage": "正文 · 按钮渐变顶",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 15.76,
+   "pass": true
+  },
+  {
+   "pair": "ink on btnHover",
+   "fg": "#f2f5ff",
+   "bg": "#1f2b55",
+   "usage": "正文 · 按钮悬停底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 12.56,
+   "pass": true
+  },
+  {
+   "pair": "ink2 on bg",
+   "fg": "#b9c4e0",
+   "bg": "#05060f",
+   "usage": "次级文字 · 页面底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 11.58,
+   "pass": true
+  },
+  {
+   "pair": "ink2 on panel",
+   "fg": "#b9c4e0",
+   "bg": "#0b0f1f",
+   "usage": "次级文字 · 面板",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 10.92,
+   "pass": true
+  },
+  {
+   "pair": "ink2 on btnHover",
+   "fg": "#b9c4e0",
+   "bg": "#1f2b55",
+   "usage": "次级文字 · 按钮悬停底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 7.84,
+   "pass": true
+  },
+  {
+   "pair": "ink3 on bg",
+   "fg": "#8b97b8",
+   "bg": "#05060f",
+   "usage": "辅助文字 · 页面底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 6.94,
+   "pass": true
+  },
+  {
+   "pair": "ink3 on panel",
+   "fg": "#8b97b8",
+   "bg": "#0b0f1f",
+   "usage": "辅助文字 · 面板",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 6.55,
+   "pass": true
+  },
+  {
+   "pair": "ink3 on panelDeep",
+   "fg": "#8b97b8",
+   "bg": "#131a33",
+   "usage": "辅助文字 · 按钮渐变顶",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 5.9,
+   "pass": true
+  },
+  {
+   "pair": "accent on bg",
+   "fg": "#7c8cff",
+   "bg": "#05060f",
+   "usage": "强调色文字/图形 · 页面底",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 6.78,
+   "pass": true
+  },
+  {
+   "pair": "accent on panel",
+   "fg": "#7c8cff",
+   "bg": "#0b0f1f",
+   "usage": "强调色文字/图形 · 面板",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 6.4,
+   "pass": true
+  },
+  {
+   "pair": "accent on panelDeep",
+   "fg": "#7c8cff",
+   "bg": "#131a33",
+   "usage": "强调色 · 按钮渐变顶",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 5.77,
+   "pass": true
+  },
+  {
+   "pair": "focus on bg",
+   "fg": "#9fb0ff",
+   "bg": "#05060f",
+   "usage": "焦点环 · 页面底",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 9.74,
+   "pass": true
+  },
+  {
+   "pair": "focus on panel",
+   "fg": "#9fb0ff",
+   "bg": "#0b0f1f",
+   "usage": "焦点环 · 面板",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 9.19,
+   "pass": true
+  },
+  {
+   "pair": "focus on panelDeep",
+   "fg": "#9fb0ff",
+   "bg": "#131a33",
+   "usage": "焦点环 · 按钮渐变顶",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 8.28,
+   "pass": true
+  },
+  {
+   "pair": "accentInk on accent",
+   "fg": "#070a1a",
+   "bg": "#7c8cff",
+   "usage": "主按钮文字 · 强调底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 6.61,
+   "pass": true
+  },
+  {
+   "pair": "accentInk on focus",
+   "fg": "#070a1a",
+   "bg": "#9fb0ff",
+   "usage": "主按钮悬停文字 · 焦点底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 9.49,
+   "pass": true
+  },
+  {
+   "pair": "gold on bg",
+   "fg": "#ffd27a",
+   "bg": "#05060f",
+   "usage": "金色标题字 · 页面底",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 14.19,
+   "pass": true
+  },
+  {
+   "pair": "gold on panel",
+   "fg": "#ffd27a",
+   "bg": "#0b0f1f",
+   "usage": "金色标题字 · 面板",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 13.38,
+   "pass": true
+  },
+  {
+   "pair": "rose on panel",
+   "fg": "#ff7aa8",
+   "bg": "#0b0f1f",
+   "usage": "玫红强调 · 面板",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 7.8,
+   "pass": true
+  },
+  {
+   "pair": "cyan on panel",
+   "fg": "#38d9f5",
+   "bg": "#0b0f1f",
+   "usage": "青色按下态 · 面板",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 11.26,
+   "pass": true
+  },
+  {
+   "pair": "cyan on panelDeep",
+   "fg": "#38d9f5",
+   "bg": "#131a33",
+   "usage": "青色按下态 · 按钮渐变顶",
+   "kind": "ui",
+   "min": 3,
+   "ratio": 10.15,
+   "pass": true
+  },
+  {
+   "pair": "danger on dangerBg",
+   "fg": "#ff8f8f",
+   "bg": "#3a1520",
+   "usage": "错误提示文字 · 错误底",
+   "kind": "text",
+   "min": 4.5,
+   "ratio": 7.32,
+   "pass": true
+  },
+  {
+   "pair": "border on panel",
+   "fg": "#222b4d",
+   "bg": "#0b0f1f",
+   "usage": "边框 · 面板（非文字分隔）",
+   "kind": "ui",
+   "min": 1,
+   "ratio": 1.38,
+   "pass": true
+  }
+ ],
+ "contrastSummary": {
+  "groups": 25,
+  "passed": 25,
+  "lowestText": {
+   "pair": "ink3 on panelDeep",
+   "ratio": 5.9
+  },
+  "lowestUi": {
+   "pair": "accent on panelDeep",
+   "ratio": 5.77
+  },
+  "method": "WCAG 2.x 相对亮度比（sRGB 通道线性化）；正文/小字 ≥ 4.5，大字/控件/图形 ≥ 3.0；border 仅作分隔线，下限记 1.0。"
+ }
+}

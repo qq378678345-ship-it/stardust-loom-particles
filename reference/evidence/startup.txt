@@ -1,0 +1,13 @@
+
+> stardust-loom-particles@1.0.0 startup
+> node scripts/startup-probe.mjs
+
+run 1: computeMs=198.9 bootMs=694.8 firstFrameMs=694.6 readyAt=1122 DCL=962 frames 16→94 canvas=1 buttons=9
+        gpu=ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11) · WebGL 2.0 (OpenGL ES 3.0 Chromium)
+run 2: computeMs=186.3 bootMs=332.4 firstFrameMs=332.3 readyAt=707 DCL=574 frames 16→92 canvas=1 buttons=9
+        gpu=ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11) · WebGL 2.0 (OpenGL ES 3.0 Chromium)
+run 3: computeMs=154 bootMs=278.1 firstFrameMs=278 readyAt=589 DCL=473 frames 14→90 canvas=1 buttons=9
+        gpu=ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11) · WebGL 2.0 (OpenGL ES 3.0 Chromium)
+runs computeMs=[198.9, 186.3, 154] bootMs=[694.8, 332.4, 278.1] firstFrameMs=[694.6, 332.3, 278] readyAtMs=[1122, 707, 589]
+median computeMs=186.3 ms（阈值 ≤ 500）· median bootMs=332.4 ms（阈值 ≤ 1500）· median readyAt=707 ms · 帧循环推进=YES · console/page errors=0
+PASS 首屏预算达标

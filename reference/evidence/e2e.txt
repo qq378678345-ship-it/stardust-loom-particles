@@ -1,0 +1,14 @@
+Running 12 tests using 1 worker
+[1/12] e2e\stardust.spec.ts:172:1 › 01 首屏：标题与标识、HUD 初始读数、WebGL2 真实出图、无外链无报错、无横向溢出
+[2/12] e2e\stardust.spec.ts:235:1 › 02 金值对账：CPU 参考 12 形变 + 4 力场逐项 <1e-9；GPU 着色器探针 纯形态/形变/力场 误差在阈值内
+[3/12] e2e\stardust.spec.ts:323:1 › 03 自动巡演：停留 → 形变推进、帧循环持续推进、实测帧率 ≥ 30 fps、HUD 与胶囊随相位更新
+[4/12] e2e\stardust.spec.ts:359:1 › 04 形态按钮与键盘：点击 2 号胶囊 / 4 键切到目标形态，暂停巡演；输入框内按键不误触；Space 开合巡演
+[5/12] e2e\stardust.spec.ts:418:1 › 05 形变中景：freeze(1,2,0.5) 定格在星系→蝶翼 50%，中景画面与两端及另一形变可区分；release 后收敛到终态
+[6/12] e2e\stardust.spec.ts:476:1 › 06 轨道相机：拖拽改变偏航/俯仰、滚轮指数缩放并夹取 [7,36]、按钮 / R 键 / 双击复位到默认机位
+[7/12] e2e\stardust.spec.ts:568:1 › 07 鼠标力场：悬停使强度低通升至 0.6 并写入指针世界坐标，移出画布后衰减归零；期间帧率仍 ≥ 30 fps
+[8/12] e2e\stardust.spec.ts:644:1 › 08 种子可复现：同一种子指纹逐位一致（跨重载 / URL 深链），输入框 / Enter / 文本种子 / 空串 / 随机 / API 均正确
+[9/12] e2e\stardust.spec.ts:726:1 › 09 泛光开关与三档画质：关闭泛光画面变暗、切低/中档重建粒子数并同步 HUD 与 targetsBytes，URL 参数生效
+[10/12] e2e\stardust.spec.ts:823:1 › 10 reduced-motion：无 rAF 静态渲染、巡演禁用、切换形态直达终态、过渡时长 0 s、只按需补帧
+[11/12] e2e\stardust.spec.ts:901:1 › 11 无障碍三态：skip-link 聚焦显现并跳转画布、键盘焦点环 3px #9fb0ff offset 2px、悬停态、按下态、aria-label 随形态更新
+[12/12] e2e\stardust.spec.ts:1008:1 › 12 移动端 390×844（触屏、DPR 2）：默认中档 32,000、无横向溢出、HUD 2 列、胶囊 2 列、控件单列、触控 ≥ 44 px、点按切形态
+  12 passed (52.4s)

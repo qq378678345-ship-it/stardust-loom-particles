@@ -1,0 +1,30 @@
+{
+  "name": "stardust-loom-particles",
+  "private": true,
+  "version": "1.0.0",
+  "description": "星尘织机 Stardust Loom —— 60,000 粒子的 Three.js / WebGL2 粒子艺术：GPU 顶点着色器驱动四形态连续形变，鼠标力场、轨道相机、固定种子可复现、泛光后处理与帧率预算",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4178 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "golden:verify": "node tools/golden.mjs --verify",
+    "size": "node scripts/size-budget.mjs",
+    "startup": "node scripts/startup-probe.mjs",
+    "golden:build": "node scripts/run-build-golden.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

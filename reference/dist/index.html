@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-ready="0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="topic-id" content="StardustLoom-Particles3D-v1" />
+    <meta name="description" content="星尘织机 Stardust Loom：60,000 粒子在 GPU 上连续形变的 Three.js 粒子艺术（星云 / 螺旋星系 / 蝶翼 / 涟漪），鼠标力场、轨道相机、固定种子可复现、泛光后处理与帧率预算。" />
+    <title>星尘织机 Stardust Loom · 60,000 粒子的四形态粒子艺术</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c8cff'/%3E%3Cpath d='M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z' fill='%23070a1a'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DegN8p1l.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CC7WBZlv.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#loom-canvas">跳到 3D 粒子舞台</a>
+    <div class="shell">
+      <header class="top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">✦</span>
+          <div>
+            <h1>星尘织机 <span class="latin">Stardust Loom</span></h1>
+            <p class="topic">选题标识：<code data-testid="topic-id">StardustLoom-Particles3D-v1</code></p>
+          </div>
+        </div>
+        <p class="tag">Three.js 粒子艺术 · 四形态 GPU 连续形变</p>
+      </header>
+
+      <main>
+        <section class="hud" aria-label="实时读数" role="group">
+          <div class="cell"><span class="k">形态</span><span class="v" id="hud-shape" data-testid="hud-shape">星云</span></div>
+          <div class="cell"><span class="k">进程</span><span class="v mono" id="hud-phase" data-testid="hud-phase">自动巡演 · 停留</span></div>
+          <div class="cell"><span class="k">粒子</span><span class="v mono" id="hud-count" data-testid="hud-count">60,000</span></div>
+          <div class="cell"><span class="k">帧率</span><span class="v mono" id="hud-fps" data-testid="hud-fps">— fps</span></div>
+          <div class="cell"><span class="k">画质</span><span class="v" id="hud-tier" data-testid="hud-tier">高 · 60,000</span></div>
+          <div class="cell"><span class="k">种子</span><span class="v mono" id="hud-seed" data-testid="hud-seed">57A2D057</span></div>
+        </section>
+
+        <section class="stage-wrap" aria-labelledby="h-stage">
+          <h2 id="h-stage" class="sr-only">3D 粒子舞台（可拖拽旋转、滚轮缩放、悬停扰动）</h2>
+          <div class="stage-box" id="stage">
+            <canvas
+              id="loom-canvas"
+              data-testid="loom-canvas"
+              role="img"
+              tabindex="0"
+              aria-label="粒子舞台：60,000 个粒子的星云形态，自动巡演中"
+            ></canvas>
+            <div class="shape-bar">
+              <div class="chips" role="group" aria-label="形态切换">
+                <button type="button" class="btn chip" id="btn-shape-0" data-testid="btn-shape-0" aria-pressed="true">✷ 星云</button>
+                <button type="button" class="btn chip" id="btn-shape-1" data-testid="btn-shape-1" aria-pressed="false">🌀 星系</button>
+                <button type="button" class="btn chip" id="btn-shape-2" data-testid="btn-shape-2" aria-pressed="false">🦋 蝶翼</button>
+                <button type="button" class="btn chip" id="btn-shape-3" data-testid="btn-shape-3" aria-pressed="false">◎ 涟漪</button>
+              </div>
+              <span class="hint">拖拽旋转 · 滚轮缩放 · 悬停扰动 · 双击复位</span>
+            </div>
+            <p id="fatal" class="fatal" hidden role="alert"></p>
+          </div>
+        </section>
+
+        <section class="controls" aria-label="控制面板">
+          <div class="group" role="group" aria-label="巡演与画面">
+            <span class="label">画面</span>
+            <button type="button" class="btn" id="btn-tour" data-testid="btn-tour" aria-pressed="true">⟳ 自动巡演：开</button>
+            <button type="button" class="btn" id="btn-bloom" data-testid="btn-bloom" aria-pressed="true">✦ 泛光：开</button>
+            <button type="button" class="btn" id="btn-reset" data-testid="btn-reset">⌂ 复位视角</button>
+          </div>
+          <div class="group seed" role="group" aria-label="随机种子">
+            <label class="label" for="seed-input">种子</label>
+            <input type="text" id="seed-input" data-testid="seed-input" maxlength="16" spellcheck="false" autocomplete="off" placeholder="十六进制或文本" value="57A2D057" aria-label="随机种子（8 位十六进制或任意文本）" />
+            <button type="button" class="btn primary" id="btn-apply-seed" data-testid="btn-apply-seed">应用种子</button>
+            <button type="button" class="btn" id="btn-random-seed" data-testid="btn-random-seed">🎲 随机</button>
+          </div>
+          <div class="group" role="group" aria-label="画质档位">
+            <label class="label" for="tier-select">画质</label>
+            <select id="tier-select" data-testid="tier-select" aria-label="画质档位（粒子数）">
+              <option value="low">低 · 16,000</option>
+              <option value="mid">中 · 32,000</option>
+              <option value="high" selected>高 · 60,000</option>
+            </select>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p class="keys">
+          键盘：<kbd>1</kbd>–<kbd>4</kbd> 切换形态 · <kbd>Space</kbd> 巡演开关 · <kbd>R</kbd> 复位视角 · <kbd>B</kbd> 泛光 · 触屏：单指拖拽旋转
+        </p>
+        <p>全部图形由代码实时生成（原创合成，无外部素材）· Three.js (MIT) · Apache-2.0 + CC BY 4.0</p>
+      </footer>
+    </div>
+    <p id="sr-status" class="sr-only" role="status" aria-live="polite" data-testid="sr-status"></p>
+  </body>
+</html>

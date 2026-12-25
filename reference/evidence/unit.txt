@@ -1,0 +1,22 @@
+ RUN  v2.1.9 C:/Users/Lumia/WorkBuddy/2026-12-25-14-08-28/deliverables/particles/reference
+ ✓ tests/orbit.test.ts (13 tests) 29ms
+ ✓ tests/timeline.test.ts (16 tests) 38ms
+ ✓ tests/palette.test.ts (11 tests) 50ms
+ ✓ tests/contract.test.ts (27 tests) 490ms
+   ✓ GLSL 与 TS 常量同源 > LOOM_COMMON 注入的形变 / 力场常数与 core 导出一致（导入模块取实际 GLSL 文本核对） 424ms
+ ✓ tests/quality.test.ts (13 tests) 513ms
+   ✓ FrameGovernor > 迟滞带（14–22 ms）：EMA 稳定在 18 ms 时永不动作 440ms
+ ✓ tests/morph.test.ts (13 tests) 661ms
+   ✓ 12 个金值形变用例（对账容差 1e-6） > cases = 0→1 / 1→2 / 2→3 / 3→0 × progress 0.25 / 0.5 / 0.75，每个 32 个探针粒子 617ms
+ ✓ tests/field.test.ts (12 tests) 666ms
+   ✓ 4 个金值力场用例（形变 → 力场，容差 1e-6） > cases: 1→2@0.5 [2.4,0.6,−1.2] s0.85 · 2→3@0.5 [−1.5,0.3,2.0] s0.6 · 0→1@0.75 [0,0,0] s1.0 · 3→0@0.25 [1.2,−0.4,3.1] s0.35 538ms
+ ✓ tests/rng.test.ts (13 tests) 802ms
+   ✓ mulberry32 > 同一种子两次取流逐位一致，不同种子序列不同，输出恒在 [0,1) 751ms
+ ✓ tests/golden.test.ts (10 tests) 1205ms
+   ✓ tools/golden.mjs 独立校验 > 实跑 node tools/golden.mjs --verify：退出码 0，SUMMARY 47/47 MATCH，含 12 项 PAIR 与 4 项 FIELD 774ms
+ ✓ tests/shapes.test.ts (12 tests) 4025ms
+   ✓ 常量与确定性 > generateTargets(4096) 两次运行逐位相等，四形态数组长度正确且全为有限 float32 3435ms
+ Test Files  10 passed (10)
+      Tests  140 passed (140)
+   Start at  02:57:35
+   Duration  5.72s (transform 1.49s, setup 0ms, collect 3.43s, tests 8.48s, environment 4ms, prepare 5.78s)

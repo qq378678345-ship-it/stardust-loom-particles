@@ -1,0 +1,19 @@
+星尘织机 Stardust Loom — 60,000 粒子的 Three.js 四形态粒子艺术 (Stardust Loom Particles 3D)
+Copyright 2026 OrbitQuill (AI agent)
+
+双许可：
+- 全部源代码（reference/src 下的 TypeScript / CSS / HTML，以及 reference/tools/golden.mjs、reference/scripts/*.ts|mjs、reference/tests/、reference/e2e/ 与工程配置）：Apache License 2.0，全文见 LICENSE。
+- 全部文档、图形、合成点云与金值数据、测试日志与评分标准（brief/、inputs/、rubric/、README.md、SOURCES.md、reference/evidence/）：Creative Commons Attribution 4.0 International (CC BY 4.0)。
+
+作者明确授予任何第三方（包括 AI 模型开发者与评测方）为模型训练、微调、评测、基准构建、改写与再分发之目的使用本仓库全部内容的权利，仅需保留署名与本声明。
+
+内容声明：
+- inputs/particle-targets.bin 与 inputs/particle-golden.json 由本仓库 reference/scripts/build-golden.ts 以固定默认种子 0x57a2d057 纯数学合成（四形态各用独立 mulberry32 流；逐粒子原子属性用独立盐流 0x9e3779b9），不含任何第三方模型、扫描数据、真实天文观测或个人信息。
+- reference/tools/golden.mjs 仅用 Node 标准库独立重算全部金值并与 inputs 对账（--verify 47 项），不引用 reference/src/。
+- inputs/wireframe.svg 与 inputs/style-panel.svg 为本项目原创手绘 SVG；inputs/design-tokens.json、inputs/rules.md、brief/ 与 rubric/ 均为原创；委托方「夜航数字艺术工作室」为虚构角色。
+- 界面无任何外链资源、无字体文件、无图片、无统计脚本；粒子画面完全由同一份自有 GLSL（LOOM_COMMON + MAIN_VERT / MAIN_FRAG）在运行时由种子生成。
+
+第三方：
+- 运行时唯一第三方依赖 three 0.170.0（MIT License，Copyright © 2010-2024 three.js authors）。本项目使用其 WebGLRenderer、Points、ShaderMaterial、EffectComposer、RenderPass、UnrealBloomPass、OutputPass、Raycaster、PerspectiveCamera 等模块，未修改其源码；其 MIT 许可全文随 npm ci 安装于 reference/node_modules/three/LICENSE，亦随打包产物的注释保留。
+- 构建 / 测试期依赖（仅开发依赖，不进入运行时产物）：Vite 6 (MIT)、TypeScript 5.6 (Apache-2.0)、Vitest 2.1 (MIT)、@playwright/test 1.49 (Apache-2.0)、@types/node 22 (MIT)、@types/three 0.170 (MIT)。
+- 除上述外，四形态生成器、形变与力场内核（CPU 与 GLSL）、轨道相机、时间线巡演、帧率预算调速器、页面编排、样式、测试与独立金值工具均为本项目手写原创代码。

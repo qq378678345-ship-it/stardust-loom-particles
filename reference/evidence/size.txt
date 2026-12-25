@@ -1,0 +1,9 @@
+
+> stardust-loom-particles@1.0.0 size
+> node scripts/size-budget.mjs
+
+index-CC7WBZlv.css                   raw     7114 B   gzip    2337 B  [css]
+index-DegN8p1l.js                    raw   511043 B   gzip  132534 B  [js]
+index.html                           raw     6159 B   gzip    2232 B
+JS gzip = 132534 B（预算 307200 B）· CSS gzip = 2337 B（预算 16384 B）· HTML gzip = 2232 B
+PASS 体积在预算内
